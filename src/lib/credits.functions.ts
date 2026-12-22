@@ -28,7 +28,7 @@ export const listMyCreditTransactions = createServerFn({ method: "GET" })
       .limit(200);
     if (error) throw new Error(error.message);
     const invoiceIds = Array.from(new Set((txs ?? []).map((t) => t.invoice_id).filter(Boolean))) as string[];
-    let invoices: Record<string, { status: string; price_amount: number | null; pay_currency: string | null; invoice_url: string | null; nowpayments_order_id: string | null }> = {};
+    const invoices: Record<string, { status: string; price_amount: number | null; pay_currency: string | null; invoice_url: string | null; nowpayments_order_id: string | null }> = {};
     if (invoiceIds.length > 0) {
       const { data: invs } = await context.supabase
         .from("invoices")

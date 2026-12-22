@@ -68,10 +68,9 @@ function CityPage() {
     queryKey: ["ads-city", c!.id], queryFn: () => listAdsInCity({ data: { cityId: c!.id, limit: 24 } }),
   }));
 
-  if (!c) return null;
-
   // Persist this city as the user's browsing scope so the header reflects it.
   useEffect(() => {
+    if (!c) return;
     setCurrentCity({
       id: c.id,
       name: c.name,
@@ -79,7 +78,9 @@ function CityPage() {
       stateSlug: c.states.slug,
       citySlug: c.slug,
     });
-  }, [c.id, c.name, c.states.code, c.states.slug, c.slug]);
+  }, [c]);
+
+  if (!c) return null;
 
   return (
     <div className="min-h-screen bg-background">
